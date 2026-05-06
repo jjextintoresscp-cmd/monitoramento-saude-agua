@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma Digital para Monitoramento de Indicadores de Saúde e Qualidade da Água</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f2f7f9;
+      color: #1f2d3d;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 15px;
+      opacity: 0.95;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #0f766e;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #0284c7;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0369a1;
+    }
+
+    .indicadores {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .indicador {
+      background: #ecfeff;
+      border-left: 5px solid #0f766e;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .indicador span {
+      display: block;
+      font-size: 26px;
+      font-weight: bold;
+      color: #0284c7;
+      margin-bottom: 5px;
+    }
+
+    .lista-registros {
+      margin-top: 10px;
+    }
+
+    .registro {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .registro strong {
+      color: #0f766e;
+    }
+
+    .orientacoes ul {
+      margin-left: 18px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Plataforma Digital para Monitoramento de Indicadores de Saúde e Qualidade da Água</h1>
+    <p>Registro comunitário de problemas relacionados à água, saneamento, lixo e saúde ambiental</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Registrar ocorrência</h2>
+      <form id="formOcorrencia">
+        <label for="nome">Nome do morador</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required />
+
+        <label for="bairro">Local ou rua</label>
+        <input type="text" id="bairro" placeholder="Ex.: Rua das Flores, próximo à igreja" required />
+
+        <label for="tipo">Tipo de problema</label>
+        <select id="tipo" required>
+          <option value="">Selecione</option>
+          <option>Água parada</option>
+          <option>Lixo acumulado</option>
+          <option>Esgoto a céu aberto</option>
+          <option>Água com cheiro ou cor alterada</option>
+          <option>Outro problema ambiental</option>
+        </select>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" placeholder="Explique brevemente o que foi observado" required></textarea>
+
+        <button type="submit">Enviar registro</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Painel de indicadores</h2>
+      <div class="indicadores">
+        <div class="indicador">
+          <span id="totalRegistros">0</span>
+          Registros realizados
+        </div>
+        <div class="indicador">
+          <span>3</span>
+          Áreas observadas
+        </div>
+        <div class="indicador">
+          <span>ODS 3</span>
+          Saúde e bem-estar
+        </div>
+        <div class="indicador">
+          <span>ODS 6</span>
+          Água e saneamento
+        </div>
+      </div>
+    </section>
+
+    <section class="card orientacoes">
+      <h2>Orientações à comunidade</h2>
+      <ul>
+        <li>Evite deixar recipientes com água parada.</li>
+        <li>Comunique pontos com lixo acumulado ou esgoto aberto.</li>
+        <li>Observe alterações na cor, cheiro ou gosto da água.</li>
+        <li>Participe dos encontros comunitários na igreja.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Últimos registros</h2>
+      <div class="lista-registros" id="listaRegistros">
+        <div class="registro">Nenhum registro foi enviado ainda.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Projeto extensionista de baixo custo integrado à Análise e Desenvolvimento de Sistemas
+  </footer>
+
+  <script>
+    const form = document.getElementById('formOcorrencia');
+    const lista = document.getElementById('listaRegistros');
+    const total = document.getElementById('totalRegistros');
+    let registros = [];
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const bairro = document.getElementById('bairro').value;
+      const tipo = document.getElementById('tipo').value;
+      const descricao = document.getElementById('descricao').value;
+
+      const registro = { nome, bairro, tipo, descricao };
+      registros.push(registro);
+
+      atualizarTela();
+      form.reset();
+    });
+
+    function atualizarTela() {
+      total.textContent = registros.length;
+      lista.innerHTML = '';
+
+      registros.slice().reverse().forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'registro';
+        div.innerHTML = `
+          <strong>${item.tipo}</strong><br>
+          Local: ${item.bairro}<br>
+          Morador: ${item.nome}<br>
+          Observação: ${item.descricao}
+        `;
+        lista.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
